@@ -1,0 +1,22 @@
+info:
+  name: AddPlayer
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/matches/ec81a19a-ef76-42fa-ac42-a0400eabc07e/players"
+  body:
+    type: json
+    data: |-
+      {
+        "playerId": "358bb6d5-940b-4939-8451-f565491fde44"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

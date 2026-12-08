@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: vazas-online
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vazas_online
+    username: vazas
+    password: vazas_dev
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  management:
+    endpoints:
+        web:
+          exposure:
+            include: health,info
