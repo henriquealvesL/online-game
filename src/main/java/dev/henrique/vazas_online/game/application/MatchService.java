@@ -15,23 +15,8 @@ public class MatchService {
         this.repository = repository;
     }
 
-    public GameMatch createMatch(UUID playerId){
-        GameMatch match = new GameMatch();
-        match.addPlayer(playerId);
-
-        repository.saveMatch(match);
-
-        return match;
-    }
 
     public GameMatch loadMatch(UUID matchId) {
         return repository.findById(matchId).orElseThrow(() -> new MatchNotFoundException(matchId));
-    }
-
-    public GameMatch addPlayer(UUID matchId, UUID playerId){
-        GameMatch match = repository.findById(matchId).orElseThrow(() -> new MatchNotFoundException(matchId));
-        match.addPlayer(playerId);
-
-        return  match;
     }
 }

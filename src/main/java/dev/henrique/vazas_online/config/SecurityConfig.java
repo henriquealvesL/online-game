@@ -1,4 +1,4 @@
-package dev.henrique.vazas_online.game.infrastructure;
+package dev.henrique.vazas_online.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

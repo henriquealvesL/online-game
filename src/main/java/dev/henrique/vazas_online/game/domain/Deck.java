@@ -3,6 +3,7 @@ package dev.henrique.vazas_online.game.domain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.random.RandomGenerator;
 
 public class Deck {
     private final List<Card> cards = new ArrayList<>();
@@ -20,8 +21,8 @@ public class Deck {
         }
     }
 
-    public void shuffle(){
-        Collections.shuffle(cards);
+    public void shuffle(RandomGenerator rng){
+        Collections.shuffle(cards, rng);
     }
 
     public int remainingCards(){
