@@ -1,6 +1,7 @@
 package dev.henrique.vazas_online.game.infrastructure;
 
 import dev.henrique.vazas_online.game.domain.GameMatch;
+import dev.henrique.vazas_online.game.domain.MatchRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Map;
@@ -9,7 +10,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Repository
-public class InMemoryMatchRepository {
+public class InMemoryMatchRepository implements MatchRepository {
     private final Map<UUID, GameMatch> matches = new ConcurrentHashMap<>();
 
     public void saveMatch(GameMatch match){
