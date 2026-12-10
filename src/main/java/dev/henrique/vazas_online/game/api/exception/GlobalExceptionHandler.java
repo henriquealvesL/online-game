@@ -2,7 +2,6 @@ package dev.henrique.vazas_online.game.api.exception;
 
 import dev.henrique.vazas_online.game.api.dto.ExceptionResponse;
 import dev.henrique.vazas_online.game.domain.exception.MatchNotFoundException;
-import dev.henrique.vazas_online.game.domain.exception.PlayerAlreadyInMatchException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

@@ -23,7 +23,7 @@ public class Ticket {
             throw new IllegalStateException("Cannot match ticket " + id + " in status " + status);
         }
 
-        this.matchId = Objects.requireNonNull(matchId);
+        this.matchId = Objects.requireNonNull(matchId, "Invalid match id: " + matchId );
         this.status = TicketStatus.MATCHED;
     }
 
