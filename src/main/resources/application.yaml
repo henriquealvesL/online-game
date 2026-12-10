@@ -12,8 +12,8 @@ spring:
       ddl-auto: none
     open-in-view: false
 
-  management:
-    endpoints:
-        web:
-          exposure:
-            include: health,info
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
