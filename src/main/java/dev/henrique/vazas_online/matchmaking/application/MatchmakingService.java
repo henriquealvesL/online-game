@@ -4,6 +4,7 @@ import dev.henrique.vazas_online.game.application.MatchService;
 import dev.henrique.vazas_online.matchmaking.domain.Lobby;
 import dev.henrique.vazas_online.matchmaking.domain.Ticket;
 import dev.henrique.vazas_online.matchmaking.domain.TicketRepository;
+import dev.henrique.vazas_online.matchmaking.domain.exception.TicketNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.Clock;
@@ -19,10 +20,10 @@ public class MatchmakingService {
     private final MatchService matchService;
     private final Clock clock;
 
-    public MatchmakingService(TicketRepository ticketRepository, MatchService matchService){
+    public MatchmakingService(TicketRepository ticketRepository, MatchService matchService, Clock clock){
         this.tickets = ticketRepository;
         this.matchService = matchService;
-        this.clock = Clock.systemUTC();
+        this.clock = clock;
     }
 
     public synchronized Ticket join(UUID playerId){
@@ -37,13 +38,16 @@ public class MatchmakingService {
 
     public synchronized Ticket getTicket(UUID ticketId){
         Objects.requireNonNull(ticketId);
-        return tickets.load(ticketId);
+        return tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
     }
 
     public synchronized void cancel(UUID ticketId){
         Objects.requireNonNull(ticketId);
-        Ticket ticket = tickets.load(ticketId);
+        Ticket ticket = tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
+
         ticket.cancel();
+        lobby.leave(ticket.getPlayerId());
+        tickets.save(ticket);
     }
 
     private void startMatch(List<Ticket> group){

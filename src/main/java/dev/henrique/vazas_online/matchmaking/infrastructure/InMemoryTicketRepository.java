@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -20,8 +21,9 @@ public class InMemoryTicketRepository implements TicketRepository {
     }
 
     @Override
-    public Ticket load(UUID ticketId) {
+    public Optional<Ticket> load(UUID ticketId) {
         Objects.requireNonNull(ticketId);
-        return tickets.get(ticketId);
+
+        return Optional.ofNullable(tickets.get(ticketId));
     }
 }
