@@ -2,7 +2,7 @@ package dev.henrique.vazas_online.game.application;
 
 import dev.henrique.vazas_online.game.domain.GameMatch;
 import dev.henrique.vazas_online.game.domain.exception.MatchNotFoundException;
-import dev.henrique.vazas_online.game.infrastructure.InMemoryMatchRepository;
+import dev.henrique.vazas_online.game.infrastructure.MatchRepository;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
@@ -11,9 +11,9 @@ import java.util.UUID;
 
 @Service
 public class MatchService {
-    private final InMemoryMatchRepository repository;
+    private final MatchRepository repository;
 
-    MatchService(InMemoryMatchRepository repository){
+    MatchService(MatchRepository repository){
         this.repository = repository;
     }
 

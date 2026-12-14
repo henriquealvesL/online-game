@@ -15,7 +15,7 @@ import java.util.UUID;
 
 @Service
 public class MatchmakingService {
-    public final Lobby lobby = new Lobby();
+    private final Lobby lobby = new Lobby();
     private final TicketRepository tickets;
     private final MatchService matchService;
     private final Clock clock;
@@ -38,12 +38,12 @@ public class MatchmakingService {
 
     public synchronized Ticket getTicket(UUID ticketId){
         Objects.requireNonNull(ticketId);
-        return tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
+        return tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found: " + ticketId));
     }
 
     public synchronized void cancel(UUID ticketId){
         Objects.requireNonNull(ticketId);
-        Ticket ticket = tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
+        Ticket ticket = tickets.load(ticketId).orElseThrow(() -> new TicketNotFoundException("Ticket not found: " + ticketId));
 
         ticket.cancel();
         lobby.leave(ticket.getPlayerId());
